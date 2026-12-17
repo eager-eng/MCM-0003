@@ -1,0 +1,20 @@
+screen 130 selected 112
+0 ready=0.5 300 -17.156
+10 window=2 300 -9.637
+20 width=0.16 300 -22.869
+30 wv=1 300 0.0
+40 A2-0.16 300 0.0
+50 H1-0.16 300 0.0
+60 H6-0.16 400 5.767
+70 D2-0.16 300 0.0
+80 E2-0.16 300 0.0
+90 P2-0.16 300 0.0
+100 boost_R1b 300 0.0
+110 boost_F3 300 -6.135
+Traceback (most recent call last):
+  File "C:\Users\zhaozhiyi\Desktop\美赛第三题\code\问题一.py", line 249, in <module>
+    manifest()
+  File "C:\Users\zhaozhiyi\Desktop\美赛第三题\code\问题一.py", line 240, in manifest
+    files=[*DATA.glob('*.csv'),*prep.glob('*.*'),src,*root.glob('code/问题一*.py'),*root.glob('test/test_问题一.py'),*root.glob('题目/*.pdf')]
+            ^^^^
+NameError: name 'DATA' is not defined
