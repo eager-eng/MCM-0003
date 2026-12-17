@@ -13,7 +13,7 @@ def audit():
         assert lost.min()>-1e-6
         last=int(y[1]-1)
         journey=r[(r[:,0]==last+1)&(r[:,2]==0)&(r[:,3]<G)]
-        path='→'.join(gates[int(j)] for j in journey[:,3] if j<48)
+        path='→'.join(gates[int(j)] for j in journey[:,3] if j<48 or 55<=j<59)
         data=np.c_[v[:,4],v[:,5],lost,v[:,7],v[:,8],y[offset:]]
         return [idx+1,last+1,seat.row[last],path,*data[last]],[[idx+1,z,*data[S[:,0]==j].mean(0)] for j,z in enumerate('OMB')]
     result=list(pool.map(detail,range(len(raw))))

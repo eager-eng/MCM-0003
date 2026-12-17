@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <memory>
 using namespace std;
-constexpr int N=1326, G=55, Z=96;
+constexpr int N=1326, G=61, Z=96;
 struct Person {
     int group=0,zone=0,slot=-1,target=-1,prev=-1,next=-1,path=-1,exitgate=-1;
     double ready=0,solo=0,released=0,move=0,wait=0,exit=-1,entered=0,arr=0,m=1;
@@ -40,6 +40,7 @@ struct Model{
     double *res,*log;
     int lines=0,seq=0,err=0,done=0,unknown=0,exited=0,inside=N+3,split=0,paired=0,considered=0;
     double t=0,v,vs,sl,scale,bq,density,access[13],pos[13],lo[13],hi[13],areas[13],slope;
+    bool dual=false;
     uint64_t seed;
     priority_queue<Ev> heap;
     vector<Choice> history[42];
@@ -58,6 +59,7 @@ struct Model{
         q[0]=i+1;q[1]=t;q[2]=op;q[3]=a;q[4]=b;q[5]=c;q[6]=d;q[7]=e;q[8]=f;
     }
     void init(){
+        dual=param[35]==2;
         v=1.19*param[0];vs=param[1]*param[0];bq=param[2];density=param[3];scale=param[4];
         slope=hypot(1.,param[5]);sl=3.36*slope*scale/vs;
         for(int j=0;j<13;j++){
@@ -88,6 +90,15 @@ struct Model{
             pool[17+j].cap=floor(1.4*w*density);
             pool[19+j].cap=floor((3.36+1.4)*w*density);
             pool[21+j].cap=floor(3.36*w*density);
+            if(dual){
+                // 59/60 store second lower flights. Each wing shares one J.
+                for(int shift:{0,38}){
+                    int a=17+j+shift;
+                    g[a].h=g[17+j].h; g[a+2].h=g[19+j].h;
+                    pool[a].cap=pool[a+4].cap=floor(3.36*w*density);
+                    pool[a+2].cap=floor(1.4*w*density);
+                }
+            }
             pool[49+j].cap=floor(15.48*1.76*density*param[25]);
             pool[52+j].cap=floor((2.9-.01*j)*(width[49+j]+param[19])*density);
         }
@@ -252,7 +263,10 @@ struct Model{
                 double d=gate==k?abs((r<6?hi[r]:lo[r])-x):abs(x-pos[r])+(r==1||r==11?1.68:1.78);
                 reach(i,gate,walk(i,offset+d));
             }
-        }else if(j<17)reach(i,j+2,0);
+        }else if(dual&&j<17)reach(i,k,sl);
+        else if(dual&&(j==17||j==18||j==55||j==56))reach(i,j+2,walk(i,1.4));
+        else if(dual&&(j==19||j==20||j==57||j==58))reach(i,j>=57?j-36:j+2,sl);
+        else if(j<17)reach(i,j+2,0);
         else if(j<19)reach(i,j+2,sl+walk(i,1.4));
         else if(j<21)reach(i,j+2,sl);
         else if(j<=38){
@@ -279,7 +293,8 @@ struct Model{
     double uLink[N+3]={};
     void arrive(int i){
         int j=p[i].path,dest;
-        if(j<6)dest=fromA(i,j,true,uLink[i]);
+        if(dual&&j>=55&&j<=58)dest=j+2;
+        else if(j<6)dest=fromA(i,j,true,uLink[i]);
         else if(j<15)dest=23+hc(j);
         else if(j<21)dest=j+2;
         else if(j<23)dest=j==21?27:31;
@@ -295,6 +310,18 @@ struct Model{
     void serve(int j){
         auto &q=g[j];q.tick=false;
         int i=q.fifo[q.head];auto &u=p[i];int d=u.target,old=u.slot;
+        if(dual&&(j==15||j==16)){
+            // Local service backlog including people in transit on the upper flight.
+            auto cost=[&](int a){
+                if(pool[a].occ+u.m>pool[a].cap+1e-8)return 1e30;
+                return max(0.,g[a].clock-t)+pool[a].occ*g[a].h+visible(a+2);
+            };
+            int a=j+2,b=a+38; double ca=cost(a),cb=cost(b);
+            if(min(ca,cb)>=1e30){
+                q.peak=max(q.peak,q.size());q.blocked=true;return;
+            }
+            d=ca==cb?(random(i,30)<.5?a:b):(ca<cb?a:b);
+        }
         if(d>=0&&pool[d].occ+u.m>pool[d].cap+1e-8){
             q.peak=max(q.peak,q.size());pool[d].blocked.push_back(j);q.blocked=true;
             return;
@@ -311,6 +338,10 @@ struct Model{
         if(old>=0&&!(j==54&&param[26])){
             auto &vac=pool[old];vac.occ-=u.m;
             if(vac.occ< -1e-8)err=5;
+            if(dual&&((old>=17&&old<=18)||(old>=55&&old<=56))){
+                int in=old>=55?old-40:old-2;
+                if(g[in].blocked){g[in].blocked=false;wake(in);}
+            }
             // Prioritise oldest waiting head at a merge. Reinsert ties at back.
             auto &b=vac.blocked;
             auto timeAt=[&](int x){return p[g[x].fifo[g[x].head]].arr;};
@@ -352,6 +383,12 @@ struct Model{
             if(j>=44&&j<48)ps+=n;
         }
         if(a!=527||h!=1010||dd!=316||g[21].walk+g[22].walk!=316||f!=e||e+ps!=N)return -9;
+        if(dual)for(int s=0;s<2;s++){
+            int a=17+s;
+            if(g[a].walk+g[a+38].walk!=g[15+s].walk||g[21+s].walk!=g[15+s].walk)return -14;
+            for(int k:{a,a+38})
+                if(g[k].walk!=g[k+2].walk||pool[k].occ||pool[k+2].occ||pool[k+4].occ)return -15;
+        }
         double *ts=res+32+G*11;
         int last=0;
         for(int i=0;i<N+3;i++){

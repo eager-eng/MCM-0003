@@ -133,14 +133,15 @@ def tables(raw):
     # 以同编号基准到梯时刻和保存的逐人到梯差重建原配对，沿用各次的步行组仿真。
     d=pd.read_csv(out/'正式逐对.csv')
     idx=d.id.to_numpy(int)-1
-    assert np.allclose(d.Tbase,raw[idx,0])
-    arrivals=raw[idx,11:14]+d[['dwc1','dwc2','dwc3']].to_numpy()
+    paired=get((),max(n,int(idx.max())+1))
+    assert np.allclose(d.Tbase,paired[idx,0])
+    arrivals=paired[idx,11:14]+d[['dwc1','dwc2','dwc3']].to_numpy()
     cfg=scenarios()
     opt={k:Lift(speed=v.get('wv',.8),length=5*v.get('dist',1.)) for k,v in cfg.items()}
     end=np.array([service(a,opt[k])[:,-1].max() for a,k in zip(arrivals,d['case'])])
     q=d[['case','id','Twalk']].copy()
     q['lastWC']=end;q['Taud_cond']=np.maximum(end,d.Twalk)
-    q['dTaud']=d.dt+np.maximum(end-d.Twalk,0)-m.added.to_numpy()[idx]
+    q['dTaud']=d.dt+np.maximum(end-d.Twalk,0)-extend(paired)[0].added.to_numpy()[idx]
     save(q,'全体条件逐对',out)
     rows=[]
     for k,z in q.groupby('case',sort=False):

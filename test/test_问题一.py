@@ -22,7 +22,7 @@ class LiftChecks(unittest.TestCase):
         with self.assertRaises(ValueError):service([0,30,np.nan])
         with self.assertRaises(ValueError):extend(batch(1,1,{'spill':1}))
     def test_full_audience(self):
-        x=np.vstack([run(i) for i in (93,398,419)])
+        x=np.vstack([run(i,dict(lanes=1)) for i in (93,398,419)])
         d,v=extend(x)
         np.testing.assert_array_equal(d.lastID,[434,1327,1328])
         for k in range(len(x)):
@@ -87,11 +87,42 @@ class Verify(unittest.TestCase):
                 self.assertNotIn(i,gone);gone.add(i);tracking.remove(i)
             self.assertEqual(len(unlocated)+len(gone)+len(tracking),1329)
             if t<60:self.assertIn(1329,unlocated)
-            self.assertTrue(np.all(n[:55]>=0) and np.all(n[:55]<=self.q[:,10]))
+            self.assertTrue(np.all(n[:G]>=0) and np.all(n[:G]<=self.q[:,10]))
         self.assertEqual(tracking,{1327,1328,1329})
         self.assertEqual(gone,set(range(1,1327)))
         self.assertEqual(len(unlocated),0)
         self.assertAlmostEqual(self.ev[self.ev[:,0]==1329][0,7],60)
+    def test_two_lanes(self):
+        for s in range(2):
+            a=17+s
+            for j in (a,a+38):
+                self.assertGreater(self.q[j,0],0)
+                self.assertEqual(self.q[j,0],self.q[j+2,0])
+                self.assertAlmostEqual(1/self.q[j,8],[.96354,.98172][s])
+                np.testing.assert_array_equal(self.q[[j,j+2,j+4],10],[13,5,13])
+            self.assertEqual(self.q[a,0]+self.q[a+38,0],self.q[15+s,0])
+            self.assertEqual(self.q[15+s,0],self.q[21+s,0])
+        legs={}
+        for i,t,_,j,src,dest,enter,arr,m in self.ev:
+            if 15<=j<=22 or 55<=j<=58:legs.setdefault(i,[]).append((int(j),arr-enter))
+        self.assertEqual(len(legs),316)
+        for rows in legs.values():
+            (d,_),(a,x),(b,y),(j,z)=rows
+            self.assertIn(a,[d+2,d+40])
+            self.assertEqual((b,j),(a+2,d+6))
+            self.assertAlmostEqual(x,3.36*np.hypot(1,7/11)/(.95*.9))
+            self.assertAlmostEqual(y,1.4/(1.19*.9))
+            self.assertAlmostEqual(z,x)
+    def test_stair_modes(self):
+        with self.assertRaises(ValueError):run(1,dict(lanes=3))
+        self.assertEqual(gate(run(1,dict(lanes=1)))[55:,0].sum(),0)
+        for cfg in [dict(rho=2),dict(bq=.75),dict(rail=.2),dict(boost=17)]:
+            q=gate(run(1,cfg))
+            self.assertEqual(q[17,8],q[55,8])
+            self.assertEqual(sum(q[[17,18,55,56],0]),316)
+    def test_conditional_last(self):
+        d,_=extend(np.array([run(i) for i in [324,376]]))
+        np.testing.assert_array_equal(d.lastID,[1328,1327])
     def test_per_gate_clock(self):
         for j in range(G):
             r=self.ev[self.ev[:,3]==j]

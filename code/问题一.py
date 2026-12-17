@@ -9,8 +9,8 @@ ln2=math.log(2)
 base=dict(bv=.90,vs=.95,bq=.90,rho=3,dist=1,slope=7/11,qs=1.01,pg=.5,ready=1,vr=.6,
           up=5,pp=.05,bt=ln2/10,bh=ln2,bs=ln2,window=5,wv=.8,m=2,wc=60,width=0,
           pad=0,rail=.15,cw=0,asc=1,boost=-1,platform=1,spill=0,late=-1,closed=0,
-          fixed=0,hr=1,three=0,post=1,factor=1.10,sight=0)
-gates='A1 A2 A3 A4 A5 A6 H1 H2 H3 H4 H5 H6 H7 H8 H9 D1 D2 R1a R2a R1b R2b J1 J2'.split()+[f'RC{i:02}' for i in range(1,14)]+' F1 F2 F3 E1 E2 E3 E4 E5 P1 P2 P3 P4 X1 Y1 Y2 OUT0 OUT1 OUT2 ADA'.split()
+          fixed=0,hr=1,three=0,post=1,factor=1.10,sight=0,lanes=2)
+gates='A1 A2 A3 A4 A5 A6 H1 H2 H3 H4 H5 H6 H7 H8 H9 D1 D2 R1a R2a R1b R2b J1 J2'.split()+[f'RC{i:02}' for i in range(1,14)]+' F1 F2 F3 E1 E2 E3 E4 E5 P1 P2 P3 P4 X1 Y1 Y2 OUT0 OUT1 OUT2 ADA R1a2 R2a2 R1b2 R2b2 R1end2 R2end2'.split()
 fields='walk total peak wait busy block first last headway poolpeak cap'.split()
 cols='Twalk last zone prep row move queue P considered paired split WC1 WC2 WC3 events inside exited clear Fbound'.split()
 seat=pd.read_csv(prep/'步行席位.csv')
@@ -20,6 +20,7 @@ ring=pd.read_csv(prep/'环廊.csv')
 AR={k:np.ascontiguousarray(x.iloc[:,3:],dtype='d') for k,x in ring.groupby('落点')}
 W=pd.read_csv(prep/'逐门宽度.csv').set_index('ID').原宽.to_dict()
 widths=np.array([W.get(g[:2] if g.startswith(('R1','R2')) else g,0) for g in gates],dtype='d')
+widths[55:]=0  # second clocks copied after boosts, final two slots are storage only
 def ptr(arr):return arr.ctypes.data if arr is not None else None
 src=root/'code/q1_events.cpp'
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
@@ -42,6 +43,7 @@ def trial(a,r1,r2,lag=0,cap=100):
 G=len(gates);N=1326;offset=32+G*11
 def run(idx,config=None,detail=False):
     c=dict(config or {})
+    if c.get("lanes",2) not in (1,2):raise ValueError("lanes")
     arc=AR[c.pop('landing',0)]
     w=widths
     if 'one' in c:
@@ -130,7 +132,7 @@ def baseline():
         stable=prev is not None and h<=2 and max(abs(a-prev[0]),abs(b-prev[1]))<=5
         ok=ok+1 if stable else 0;prev=(a,b)
         history.append([n,a,m,b,l,r,h,ok])
-        if ok>=2:break
+        if ok>=2 and n>=500:break
     print('base',history,flush=True)
     save(pd.DataFrame(history,columns='场次 P05 中位 P95 左 右 半宽 连续满足'.split()),'基准收敛',out)
     save(table(x),'基准逐场',out)
@@ -194,6 +196,9 @@ def diff(y,x):
         d[group+'peak']=gate(y)[:,idx,2].max(1)-gate(x)[:,idx,2].max(1)
     return pd.DataFrame(d)
 def sweep():
+    from 问题一无障碍 import service,Lift
+    def full_time(x,lift):
+        return np.maximum(x[:,0],[service(a,lift)[:,-1].max() for a in x[:,11:14]])
     sets=scenarios()
     (prep/'情景参数.json').write_text(json.dumps(dict(base=base,scenarios=sets),ensure_ascii=False,indent=2),encoding='utf8')
     x=batch(100001,30);selected=[];rows=[];detail=[]
@@ -210,17 +215,21 @@ def sweep():
     save(pd.concat(detail),'筛查逐对',out)
     save(pd.DataFrame(rows,columns='情景 dt tail side 首位变动 最大绝对变化 入选原因'.split()),'筛查',out)
     print('screen',len(sets),'selected',len(selected),flush=True)
-    refs=batch(1,400)
+    refs=batch(1,500);ref_full=full_time(refs,Lift())
     result=[];logs=[];pairs=[];compare={};late=[]
     for num,name in enumerate(selected):
         c=sets[name];ok=0;parts=[]
         for n in range(200,2001,100):
-            if len(refs)<n:refs=np.vstack([refs,batch(len(refs)+1,n-len(refs))])
+            if len(refs)<n:
+                refs=np.vstack([refs,batch(len(refs)+1,n-len(refs))])
+                ref_full=full_time(refs,Lift())
             parts.append(batch(1 if n==200 else n-99,200 if n==200 else 100,c))
             y=np.vstack(parts);x=refs[:n];d=diff(y,x)
             l,r,h=ci(d.dt,1);sl,sr,sh=ci(d.side,2)
-            ok=ok+1 if h<=2 and sh<=1 else 0
-            logs.append([name,n,l,r,h,sl,sr,sh,ok])
+            opt=Lift(speed=c.get('wv',.8),length=5*c.get('dist',1.))
+            ah=ci(full_time(y,opt)-ref_full[:n],1)[2]
+            ok=ok+1 if max(h,ah)<=2 and sh<=1 else 0
+            logs.append([name,n,l,r,h,sl,sr,sh,ah,ok])
             if ok>=2:break
         d['id']=np.arange(1,n+1);d['case']=name;d['Twalk']=y[:,0];d['Tbase']=x[:,0]
         d['P']=y[:,7];d['Fwait']=gate(y)[:,36:39,3].sum(1)
@@ -241,7 +250,7 @@ def sweep():
     save(pd.DataFrame(inter,columns='组合 n 交互中位 左 右 半宽'.split()),'交互检验',out)
     save(pd.DataFrame(late,columns='情景 场次 是否最后 本人离楼 同排其余中位差 同排最大差'.split()),'晚离场',out)
     save(pd.concat(pairs),'正式逐对',out)
-    save(pd.DataFrame(logs,columns='情景 n 左 右 半宽 sideL sideR sideH 达标批次'.split()),'配对收敛',out)
+    save(pd.DataFrame(logs,columns='情景 n 左 右 半宽 sideL sideR sideH 全体半宽 达标批次'.split()),'配对收敛',out)
     save(pd.DataFrame(result,columns='情景 n Twalk dt 左 右 半宽 dTail dSide sideL sideR 换人率 首位变化率 收敛'.split()),'正式配对',out)
 def manifest():
     files=[*DATA.glob('*.csv'),*prep.glob('*.*'),src,*root.glob('code/问题一*.py'),*root.glob('test/test_问题一.py'),*root.glob('题目/*.pdf')]
