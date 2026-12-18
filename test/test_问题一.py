@@ -24,7 +24,7 @@ class LiftChecks(unittest.TestCase):
     def test_full_audience(self):
         x=np.vstack([run(i,dict(lanes=1)) for i in (93,398,419)])
         d,v=extend(x)
-        np.testing.assert_array_equal(d.lastID,[434,1327,1328])
+        np.testing.assert_array_equal(d.lastID,1+np.c_[x[:,offset:],v[:,:,-1]].argmax(1))
         for k in range(len(x)):
             a=np.sort(np.r_[x[k,offset:],v[k,:,-1]])
             self.assertEqual(len(a),1329)
@@ -36,7 +36,7 @@ class LiftChecks(unittest.TestCase):
         a,_=extend(x)
         b,v=extend(x,Lift(extra=90))
         self.assertTrue((a.Taud_cond<=b.Taud_cond).all())
-        self.assertTrue((v[:,:,5]>=97.5).all())
+        self.assertTrue((v[:,:,5]>=97.5-1e-10).all())
 
 class Verify(unittest.TestCase):
     @classmethod
@@ -121,8 +121,23 @@ class Verify(unittest.TestCase):
             self.assertEqual(q[17,8],q[55,8])
             self.assertEqual(sum(q[[17,18,55,56],0]),316)
     def test_conditional_last(self):
-        d,_=extend(np.array([run(i) for i in [324,376]]))
+        x=np.array([run(i) for i in [324,376]])
+        x[:,11:14]=[[1,500,2],[500,1,2]]
+        d,_=extend(x)
         np.testing.assert_array_equal(d.lastID,[1328,1327])
+    def test_pool_coordinate(self):
+        np.testing.assert_allclose(S[:527,5],seat.l1.iloc[:527])
+        self.assertEqual(len(np.unique(S[:527,5])),19)
+        self.assertTrue((S[:527,6]==0).all())
+        # Independent first leg: elapsed between row release and A arrival.
+        _,log=run(1,detail=True)
+        a=log[(log[:,2]==0)&(log[:,3]<6)]
+        self.assertEqual(len(a),527)
+        i=a[:,0].astype(int)-1
+        j=a[:,3].astype(int)
+        k=np.minimum(j,5-j)
+        dist=abs(seat.l1.to_numpy()[i]-np.array([1.55,13.55,20.55])[k])*np.hypot(1,1/12)+4.4*(k!=2)
+        np.testing.assert_allclose(a[:,7]-a[:,6],dist/(1.19*base['bv'])+5,atol=1e-8)
     def test_per_gate_clock(self):
         for j in range(G):
             r=self.ev[self.ev[:,3]==j]

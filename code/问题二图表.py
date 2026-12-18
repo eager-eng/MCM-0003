@@ -37,6 +37,6 @@ def plot():
         a.set(yticks=range(11),yticklabels=doors,ylim=(10.6,-.6),xlabel='Paired median change in all-person time (s)')
         a.grid(axis='x',color='#e1e8ee')
         for h in [4.5,8.5]:a.axhline(h,color='#c4d0d9',lw=.9)
-    axs[0].set_xlim(-.8,12);axs[1].set_xlim(-.1,.92)
+    for ax in axs:ax.margins(x=.15)
     emit(f,'图2_逐门配对效应')
 if __name__=='__main__':plot()

@@ -1,4 +1,4 @@
-"""同一批500场验证历史重放、楼梯改动及可跨问使用的几何输入。"""
+"""同一批500场核对历史几何、楼梯改动及可跨问使用的几何输入。"""
 from 问题一 import *
 from 问题一无障碍 import extend
 import io,zipfile
@@ -38,7 +38,7 @@ def geometry(b):
     save(pd.DataFrame(rows,columns='来源 固定人数 既有去向 H5处理 依据与限制'.split()),'H5可达性复核',dest)
     files=[prep/f for f in ['步行席位.csv','环廊.csv','楼梯落点.csv','逐门宽度.csv','空间依据.csv','无障碍位置.csv']]
     files+=[dest/'楼梯通行带.csv',dest/'H5可达性复核.csv',src_path,*sorted(DATA.glob('*.csv'))]
-    config=dict(version='Q1-v1.4_Q2-shared-1',seed=seed,runs=[1,500],archive_sha256=sha(archive),
+    config=dict(version='Q1-v1.5_Q2-shared-1',seed=seed,runs=[1,500],archive_sha256=sha(archive),
                 shared=dict(lanes=2,each_flight_m=3.36,landing_m=1.4,rail_m=.15,landing_variant=0,
                             H5_new_edges=[],H5_source_rows=sorted(z.row.unique()),H5_shared_with='F2'),
                 scope='仅共用几何。电梯、行为、岗位、N/K/Z、回流和门状态另按各问定义。流率与存量随情景重算。',
@@ -50,16 +50,11 @@ def check():
     assert sha(archive)=='8567f230ddc44daf373d8fbf9b22e26567ab51524d6ca1fdc25a31e11888792b'
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-        raw=np.load(io.BytesIO(z.read('outputs/问题一计算结果/基准明细.npz')))['x']
-        events=pd.read_csv(io.BytesIO(z.read('outputs/问题一计算结果/代表场事件.csv')))
-        _,log=run(int(events.rep.iloc[0]),dict(lanes=1),True)
-        trace=log[log[:,2]==0][:,[0,1,3,4,5,6,7,8]]
-        trace[trace[:,2]>=G,2]-=G-55  # legacy entry IDs before the new lane slots
-        np.testing.assert_allclose(events.iloc[:,:8].values,trace,rtol=1e-8,atol=1e-8)
+        # Archive predates coordinate correction. Compare only source geometry.
         for f in ('步行席位','环廊','楼梯落点','逐门宽度','无障碍位置'):
             assert z.read(f'outputs/问题一准备/{f}.csv')==(prep/(f+'.csv')).read_bytes()
     a=batch(1,500,dict(lanes=1));b=batch(1,500)
-    np.testing.assert_array_equal(raw,np.c_[a[:,:32+55*11],a[:,offset:]])
+    np.testing.assert_array_equal(a[:2],batch(1,2,dict(lanes=1)))
     np.testing.assert_array_equal(b,np.load(out/'基准明细.npz')['x'][:500])
     np.testing.assert_array_equal(a[:,9],b[:,9])
     geometry(b)

@@ -234,7 +234,7 @@ struct Model{
         return access[k]+max(0.,abs(pos[k]-38)-2.99)+2.34+6.62;
     }
     double adist(int i,int a){
-        double y=S[i*11+6];int k=min(a,5-a);
+        double y=S[i*11+5] /* pool row coordinate l1 */;int k=min(a,5-a);
         return abs(y-(k==0?1.55:k==1?13.55:20.55))*hypot(1.,1./12)+(k==2?0:4.4);
     }
     int fromA(int i,int a,bool decide,double &len){

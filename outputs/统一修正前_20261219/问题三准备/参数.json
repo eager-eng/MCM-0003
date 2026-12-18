@@ -1,0 +1,399 @@
+{
+  "seed": 20261217,
+  "params": {
+    "bv": 1,
+    "vs": 0.95,
+    "bq": 0.9,
+    "rho": 3,
+    "dist": 1,
+    "slope": 0.6363636363636364,
+    "qs": 1.01,
+    "pg": 0.5,
+    "ready": 1,
+    "vr": 0.6,
+    "up": 5,
+    "pp": 0.05,
+    "bt": 0.06931471805599453,
+    "bh": 0.6931471805599453,
+    "bs": 0.6931471805599453,
+    "window": 5,
+    "wv": 0.8,
+    "m": 2,
+    "wc": 60,
+    "width": 0,
+    "pad": 0,
+    "rail": 0.15,
+    "cw": 0,
+    "asc": 1,
+    "boost": -1,
+    "platform": 1,
+    "spill": 0,
+    "late": -1,
+    "closed": 0,
+    "fixed": 0,
+    "hr": 1,
+    "three": 0,
+    "post": 1,
+    "factor": 1.1,
+    "sight": 0,
+    "lanes": 2,
+    "fail": -1,
+    "mode": 0,
+    "at": 0,
+    "half": 0,
+    "guide": 1,
+    "know": 0.2,
+    "hear": 0.85,
+    "correct": 0.8,
+    "error": 0.05,
+    "confirm": 3,
+    "fixedtime": 0,
+    "low": 1,
+    "zw": 0.94,
+    "msg": 10,
+    "handover": 5,
+    "update": 5,
+    "sight2": 1,
+    "verify": 2.5,
+    "upward": 0.8,
+    "turn": 3,
+    "response": 1,
+    "trim": 0,
+    "wcready": 1,
+    "zrate": 1,
+    "reserve": 2,
+    "counter": 0.2,
+    "relay": 4,
+    "hdet": 1,
+    "ranked": 0,
+    "miss": -1
+  },
+  "cases": {
+    "S0": {},
+    "S1_E1": {
+      "fail": 39,
+      "mode": 1
+    },
+    "S2_E1": {
+      "fail": 39,
+      "mode": 2
+    },
+    "S1_E2": {
+      "fail": 40,
+      "mode": 1
+    },
+    "S2_E2": {
+      "fail": 40,
+      "mode": 2
+    },
+    "S1_E3": {
+      "fail": 41,
+      "mode": 1
+    },
+    "S2_E3": {
+      "fail": 41,
+      "mode": 2
+    },
+    "S1_E4": {
+      "fail": 42,
+      "mode": 1
+    },
+    "S2_E4": {
+      "fail": 42,
+      "mode": 2
+    },
+    "S1_E5": {
+      "fail": 43,
+      "mode": 1
+    },
+    "S2_E5": {
+      "fail": 43,
+      "mode": 2
+    },
+    "S1_P1": {
+      "fail": 44,
+      "mode": 1
+    },
+    "S2_P1": {
+      "fail": 44,
+      "mode": 2
+    },
+    "S1_P2": {
+      "fail": 45,
+      "mode": 1
+    },
+    "S2_P2": {
+      "fail": 45,
+      "mode": 2
+    },
+    "S1_P3": {
+      "fail": 46,
+      "mode": 1
+    },
+    "S2_P3": {
+      "fail": 46,
+      "mode": 2
+    },
+    "S1_P4": {
+      "fail": 47,
+      "mode": 1
+    },
+    "S2_P4": {
+      "fail": 47,
+      "mode": 2
+    },
+    "S1_Z1": {
+      "fail": 65,
+      "mode": 1
+    },
+    "S2_Z1": {
+      "fail": 65,
+      "mode": 2
+    },
+    "S1_Z2": {
+      "fail": 66,
+      "mode": 1
+    },
+    "S2_Z2": {
+      "fail": 66,
+      "mode": 2
+    },
+    "S1_H1": {
+      "fail": 6,
+      "mode": 1
+    },
+    "S2_H1": {
+      "fail": 6,
+      "mode": 2
+    },
+    "S1_H2": {
+      "fail": 7,
+      "mode": 1
+    },
+    "S2_H2": {
+      "fail": 7,
+      "mode": 2
+    },
+    "S1_H3": {
+      "fail": 8,
+      "mode": 1
+    },
+    "S2_H3": {
+      "fail": 8,
+      "mode": 2
+    },
+    "S1_H4": {
+      "fail": 9,
+      "mode": 1
+    },
+    "S2_H4": {
+      "fail": 9,
+      "mode": 2
+    },
+    "S1_H5": {
+      "fail": 10,
+      "mode": 1
+    },
+    "S2_H5": {
+      "fail": 10,
+      "mode": 2
+    },
+    "S1_H6": {
+      "fail": 11,
+      "mode": 1
+    },
+    "S2_H6": {
+      "fail": 11,
+      "mode": 2
+    },
+    "S1_H7": {
+      "fail": 12,
+      "mode": 1
+    },
+    "S2_H7": {
+      "fail": 12,
+      "mode": 2
+    },
+    "S1_H8": {
+      "fail": 13,
+      "mode": 1
+    },
+    "S2_H8": {
+      "fail": 13,
+      "mode": 2
+    },
+    "S1_H9": {
+      "fail": 14,
+      "mode": 1
+    },
+    "S2_H9": {
+      "fail": 14,
+      "mode": 2
+    },
+    "T30_S1_E3": {
+      "fail": 41,
+      "mode": 1,
+      "at": 30
+    },
+    "T60_S1_E3": {
+      "fail": 41,
+      "mode": 1,
+      "at": 60
+    },
+    "half_S1_E3": {
+      "fail": 41,
+      "mode": 1,
+      "half": 1
+    },
+    "T30_S2_E3": {
+      "fail": 41,
+      "mode": 2,
+      "at": 30
+    },
+    "T60_S2_E3": {
+      "fail": 41,
+      "mode": 2,
+      "at": 60
+    },
+    "half_S2_E3": {
+      "fail": 41,
+      "mode": 2,
+      "half": 1
+    },
+    "T30_S1_P2": {
+      "fail": 45,
+      "mode": 1,
+      "at": 30
+    },
+    "T60_S1_P2": {
+      "fail": 45,
+      "mode": 1,
+      "at": 60
+    },
+    "half_S1_P2": {
+      "fail": 45,
+      "mode": 1,
+      "half": 1
+    },
+    "T30_S2_P2": {
+      "fail": 45,
+      "mode": 2,
+      "at": 30
+    },
+    "T60_S2_P2": {
+      "fail": 45,
+      "mode": 2,
+      "at": 60
+    },
+    "half_S2_P2": {
+      "fail": 45,
+      "mode": 2,
+      "half": 1
+    },
+    "T30_S1_Z1": {
+      "fail": 65,
+      "mode": 1,
+      "at": 30
+    },
+    "T60_S1_Z1": {
+      "fail": 65,
+      "mode": 1,
+      "at": 60
+    },
+    "half_S1_Z1": {
+      "fail": 65,
+      "mode": 1,
+      "half": 1
+    },
+    "T30_S2_Z1": {
+      "fail": 65,
+      "mode": 2,
+      "at": 30
+    },
+    "T60_S2_Z1": {
+      "fail": 65,
+      "mode": 2,
+      "at": 60
+    },
+    "half_S2_Z1": {
+      "fail": 65,
+      "mode": 2,
+      "half": 1
+    }
+  },
+  "sensitivity": {
+    "k50": {
+      "response": 0.5
+    },
+    "k75": {
+      "response": 0.75
+    },
+    "k125": {
+      "response": 1.25
+    },
+    "fast": {
+      "fast": 1
+    },
+    "speed": {
+      "bv": 1.08
+    },
+    "legacy": {
+      "legacy": 1
+    },
+    "half_bias": {
+      "bh": 0.34657359027997264
+    },
+    "no_bias": {
+      "bh": 0
+    },
+    "no_follow": {
+      "bs": 0
+    },
+    "double_follow": {
+      "bs": 1.3862943611198906
+    },
+    "joint": {
+      "response": 0.75,
+      "bh": 0
+    },
+    "zw_0.78": {
+      "zw": 0.78
+    },
+    "zw_1.1": {
+      "zw": 1.1
+    },
+    "low_0.5": {
+      "low": 0.5
+    },
+    "low_1.5": {
+      "low": 1.5
+    },
+    "wc_30": {
+      "wc": 30
+    },
+    "wc_120": {
+      "wc": 120
+    },
+    "relay_2": {
+      "relay": 2
+    },
+    "relay_10": {
+      "relay": 10
+    },
+    "relay_1e-10": {
+      "relay": 1e-10
+    },
+    "verify_0": {
+      "verify": 0
+    },
+    "verify_5": {
+      "verify": 5
+    },
+    "know10": {
+      "know": 0.1
+    },
+    "know50": {
+      "know": 0.5
+    }
+  }
+}

@@ -1,0 +1,15 @@
+verified S0
+verified S1_E3
+verified S2_E3
+verified S1_P2
+verified S2_P2
+verified S1_Z1
+verified S2_Z1
+A O checked
+A B checked
+A L checked
+A M checked
+C O checked
+C B checked
+C L checked
+passed

@@ -1,5 +1,5 @@
 {
-  "version": "Q1-v1.4_Q2-shared-1",
+  "version": "Q1-v1.5_Q2-shared-1",
   "seed": 20261216,
   "runs": [
     1,
@@ -29,9 +29,9 @@
     "outputs\\问题一准备\\逐门宽度.csv": "49bfbaa5aa700aa51183d080403e4d18e13bf114efbcb178ac0d8930deb50f41",
     "outputs\\问题一准备\\空间依据.csv": "770154bbfa80070b7aa09c50fddb0e8bf9853662f257dc009232c5f3d4b5253c",
     "outputs\\问题一准备\\无障碍位置.csv": "05a9492d55b357494469b7567de10244aa5d595b26781bffb1da4dd4e8a07220",
-    "outputs\\问题二准备\\跨问复核\\楼梯通行带.csv": "ab3d349e3359f5d4afdf1eada58231defa38e055e5aa783f2d43fae149ad6859",
+    "outputs\\问题二准备\\跨问复核\\楼梯通行带.csv": "3e830bfcf56db53a29a7afc6d6bcbecdf2a1cd70edf0d52da2e8ddd41e48c340",
     "outputs\\问题二准备\\跨问复核\\H5可达性复核.csv": "e4e3d1e61393a07f338e0c509e34351b8ffc5ab4ba8ebc7172d506a89f05fb2b",
-    "code\\q1_events.cpp": "0aad2baff3994f65e5ca5fc916a4c86d0007afe413e31599028f38b3b75a36f0",
+    "code\\q1_events.cpp": "5063b38cc2aec224f492597e95f036a89818decf65701b6c11620d69f30179b5",
     "outputs\\五问共用准备\\01_原图索引.csv": "fb26ef71e19f2625546646c5c61c402d045e12e81c3f1637810ec207cba4717a",
     "outputs\\五问共用准备\\02_标尺读数.csv": "72baef319b4365c0fdbfb40e82e6585465b624178f250f8cade7ff5f6eb39946",
     "outputs\\五问共用准备\\03_图间控制点.csv": "51db8eb45654e00f4e46e2013d54f2b786576a041398dc6173531ac1eba481a9",
