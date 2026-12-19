@@ -36,6 +36,13 @@ def main():
  save([dict(tier=tiers[i],part=k,purchase=t[0],install=t[1],annual=t[2],perA=t[3],perC=t[4],source='方案4.4 条件预算 USD2026') for i in range(3) for k,t in parts(i).items()],'分项预算',prep)
  tab=[bill(key,i,n) for i,n,key in itertools.product(range(3),[0,5,10,20,40,80],['O','B','fixed','M','D','L','O1','O2','OS','M1','M2','MS'])]
  save(tab,'成本账')
+ double=[]
+ for row in tab:
+    if row['arm']=='B':
+        item=row.copy();item['arm']='B1'
+        for col in ['I','inst','F','v','PV','EAC','per']:item[col]*=2
+        double.append(item)
+ save(double,'定向短栏预算')
  rows=[]
  for i,pid,C,D,k in itertools.product(range(3),range(3),[0,60,120],['B','D'],[1,2]):
     for n in [0,5,10,20,40,80]:

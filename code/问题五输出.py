@@ -233,6 +233,12 @@ B 与一岗从第 1 场起较便宜。B 对两岗交点为负，若两岗储备�
 
 [分项预算](../outputs/问题五准备/分项预算.csv) · [成本账](../outputs/问题五计算结果/成本账.csv) · [交点与限价](../outputs/问题五计算结果/临界场次及限价.csv) · [工资与折现](../outputs/问题五计算结果/工资与折现.csv) · [布撤检修与停用](../outputs/问题五计算结果/布撤检修与停用.csv) · [更新与残值](../outputs/问题五计算结果/更新与残值.csv) · [共用分摊](../outputs/问题五计算结果/共用分摊.csv)
 
+### 5.5　定向短栏和备用门复核后的预算判断
+
+第四问补验将直接限制入口方向的 B1 与 RC05 分道 B8 分开。B1 两处共约 3 m，音乐会 S0 少滞留 10 人，课堂多滞留 7 人，两类活动均未观察到配对中位节时。若按两段独立购置、检查和布撤，直接将 B8 中档分项按数量翻倍，初投 1,200、年固定 120、每场 20 美元。20 场等额年成本约 782.03 美元。共享运输、人工或端座可能改变价格。两项短栏互为独立配置，不重复相加。B1 在音乐会 53 个条件、课堂 59 个条件出现风险恶化，不能以低于一名增员年费为由采购。保留 B8 主账及原有灯带和增员配对。
+
+另对六个增员组各 6 种 E3 全封条件进行等距随机选门复核，共 72,000 对。相对已知封门时优先 E2 的基准，四项时间与滞留配对中位差均为零，轮椅位最慢离楼时间 P95 最大绝对变化 0.441 秒以内。本次压力试验仅核对局部变化，未用替代规则重新筛选岗位或推算全套风险同时界。主结论保持不变。[增员备用门复核](../outputs/问题五计算结果/增员备用门复核.csv) · [双段条件预算](../outputs/问题五计算结果/定向短栏预算.csv)
+
 ## 6　结论与适用边界
 
 **目前没有一项新增投入同时满足本题采用的全面部署条件。** 因各候选相对现状均存在风险信号，本问不把年费除以节时或少滞留人数形成采购排名，也不估算获救人数或事故货币收益。维持 O 作为比较起点，不代表 O 已满足三分钟目标。
@@ -253,6 +259,7 @@ $py = 'C:\Users\zhaozhiyi\AppData\Local\Programs\Python\Python312\python.exe'
 & $py -X utf8 code/问题五选位.py
 & $py -X utf8 code/问题五统计.py
 & $py -X utf8 code/问题五敏感性.py
+& $py -X utf8 code/问题五备用门.py
 & $py -X utf8 code/问题五成本.py
 & $py -X utf8 test/test_问题五.py
 & $py -X utf8 code/问题五图表.py
@@ -281,7 +288,7 @@ for p in sorted((out5/'逐场').glob('*_'+sha(src5)[:10]+'.npy')):
  index.append(dict(file=p.name,first=int(fields[-3]),n=len(x),sha256=sha(p)))
 csv(index,'逐场索引')
 import platform
-files=[*sorted((root/'code').glob('问题五*.py')),src5,root/'test/test_问题五.py',pr5/'锁定站位.json',dest/'逐场索引.csv',dest/'问题五用量.csv',*sorted(out5.glob('*.csv')),*sorted(pr5.glob('*.csv')),*sorted((root/'figures/问题五计算结果').glob('*.pdf')),root/'reports/问题五计算结果.md',root/'reports/问题五建模与求解方案.md']
+files=[dest/'定向短栏.csv',dest/'定向短栏风险.csv',dest/'备用门复核.csv',*sorted((root/'code').glob('问题五*.py')),src5,root/'test/test_问题五.py',pr5/'锁定站位.json',dest/'逐场索引.csv',dest/'问题五用量.csv',*sorted(out5.glob('*.csv')),*sorted(pr5.glob('*.csv')),*sorted((root/'figures/问题五计算结果').glob('*.pdf')),root/'reports/问题五计算结果.md',root/'reports/问题五建模与求解方案.md']
 obj=dict(python=sys.executable,version=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,cpp='g++ -std=c++17 -O3 -static -shared',train=[300001,300400],formal=[1,2000],extended=[2001,4000],seed='(20261217 + i * 0xd1342543de82ef95) mod 2^64',hint='200000000 + 8 * site + (0 or 1)',bootstrap=[20261219,2000],sites=sites,arms=arms,metrics=met,training_runs=128000,new_initial_runs=708000,existing=472000,added_runs=1180000,stress_pairs=int(sen.n.sum()),stress_rows=len(sen),cache_rows=sum(t['n'] for t in index),sha256={p.relative_to(root).as_posix():sha(p) for p in files})
 (out5/'复现.json').write_text(json.dumps(obj,indent=2,ensure_ascii=False),'utf8')
 print(len(out),len(index),obj['cache_rows'])

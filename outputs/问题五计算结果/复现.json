@@ -133,13 +133,17 @@
   "stress_rows": 384,
   "cache_rows": 2580800,
   "sha256": {
+    "outputs/问题四计算结果/定向短栏.csv": "2876eb2dd57d3bfd689143d908f552b40d2250ecb3eed9fd6a8b69826fb1cba7",
+    "outputs/问题四计算结果/定向短栏风险.csv": "5e6fc5e56a9574847d0131e43f7075d5cd4d4297836ad679fc580fcdfc1e6947",
+    "outputs/问题四计算结果/备用门复核.csv": "224a9f3d943ad4c0f5dfcf1df815477fcf7f7fd05d562d60499d06d90164dfaf",
     "code/问题五.py": "c7aad2624cd655177d06b4654cd00ef9f352f2c1cd7aae83fa8eb5dbcaae31bc",
     "code/问题五图表.py": "5da380c3f99141957be32cf7c0c7d2919770159d4d9948d7d0987096eb3dd6ce",
+    "code/问题五备用门.py": "1bffa8dbcba1f221282f5a980486006c647756b79655adc754072f66f4dcf8a9",
     "code/问题五实验.py": "5e8258f6dc9e8dfa35e383e96ad7d0330cb1446bff71ed08676ceaaa38994a4d",
-    "code/问题五成本.py": "87776c89076128bf1e69b442d886f807b92c1379e777fc26a1afc86fbcd98416",
+    "code/问题五成本.py": "88afcddbf57e5144a2adcbfc6595e4603f614ab3a6df39dccfc25b47a0809c61",
     "code/问题五敏感性.py": "4a7a1134f69975b97903e9240243e8abc64205ac1e620c5e527dbfc7c9326c7f",
     "code/问题五统计.py": "90981a820a9129a70f7bcdb1980bc970b42dd825c5a46125c3619b5e3fceda8b",
-    "code/问题五输出.py": "5388fa02c3ba19f7dfdfa93aa2ba633d4c488a089cc124d7f45a8d4387b04c6d",
+    "code/问题五输出.py": "7450336e38f223ec8f3ea715203c970406952923be622e214b9149d323767d81",
     "code/问题五选位.py": "deca78e6d93a131ad7de541abfeaea2cf94eba1ca4e70b3c06b8922c47875e09",
     "code/q5_events.cpp": "12fcbcb648300378b5b47569659bcaf6e23ef63add4033848423b6a3395e116c",
     "test/test_问题五.py": "230d9f3167ebce784099b20c52438eaeabe45180959d8a8e0cede0ac88b41192",
@@ -151,6 +155,8 @@
     "outputs/问题五计算结果/共用分摊.csv": "01fe67c354b07e52f2055b3d42920b3e8f2a8f10e5e498f28f2bb1c419bb437f",
     "outputs/问题五计算结果/决策表.csv": "94e39b2f58e4de43e0c05c51660b16678b577bc646b1452935d608093acefab3",
     "outputs/问题五计算结果/回放.csv": "8bddef5e4b13dafb682ae08ec38f2032743433043477839dbf52c9bde4659533",
+    "outputs/问题五计算结果/增员备用门复核.csv": "9482d86495327852eb0be41a92535b431e3bb6f535d0c472120fbd34623b6ef1",
+    "outputs/问题五计算结果/定向短栏预算.csv": "a3277552ee25bcf5707f0872a2cfb0317ac3c4b3c0a4d918f27336e1bf9d210d",
     "outputs/问题五计算结果/岗位指标.csv": "b82ee1a41943a2de420db667bc92e5b0aecefa6c2efdb470eb533797be239659",
     "outputs/问题五计算结果/工资与折现.csv": "27919ac196a085e8297dcf8c5e0e6c19a412b57ae9367d731fba91847135d756",
     "outputs/问题五计算结果/布撤检修与停用.csv": "50787678fd9adb095dfbbfc7d8fef62226a81d7bcf14d0f3bb7c3c414b48a7e6",
@@ -175,7 +181,7 @@
     "outputs/问题五准备/选位排序.csv": "a9f369e860f468f301b5b71dac0e4109d8c5bc8b975c18533d8476f030730af9",
     "figures/问题五计算结果/01_Cost.pdf": "2aff7e9bb31802fde6a56af3b88083ecee034a52ebeef7106a9777185f93f23a",
     "figures/问题五计算结果/02_Effects.pdf": "bc0b701b57fff690494d7f90a02ffa5eb4a75610d19a04b867b96848f6f5d4fb",
-    "reports/问题五计算结果.md": "2d5d11de10a003c75431b5b1453ce4f119c3eef50076adc463e18edda08edce7",
-    "reports/问题五建模与求解方案.md": "1c711861ce9d55e698d40d4293bcc108b40b69d716ed113de95d60f6feea824b"
+    "reports/问题五计算结果.md": "c04b6dad0535d662784cc8f2d07adbf2c40fdd5c90a5bd6f400188b61d435c85",
+    "reports/问题五建模与求解方案.md": "08a21a5a5e69559266a0b8e016be34a463417c9dceab2f6de1b9fcab88ec56ae"
   }
 }

@@ -1,4 +1,5 @@
-# 保留复现清单中问题五交付物及其问题四输入的原始字节。
+# 保留复现清单所列文件的原始字节。
+/code/问题四定向补验.py -text
 /code/问题五*.py -text
 /code/q5_events.cpp -text
 /test/test_问题五.py -text
