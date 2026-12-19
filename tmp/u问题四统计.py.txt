@@ -1,6 +1,0 @@
-A B O
-A L O
-A M O
-A L M
-C B O
-C L O

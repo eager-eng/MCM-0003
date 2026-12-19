@@ -1,3 +1,0 @@
-D routes and paired replays passed
-59 scenarios passed
-14000 A replays passed

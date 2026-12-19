@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/tmp/
+
+# 仿真明细与历史快照保存在仓库外的归档中。
+/outputs/统一修正前_20261219/
+/outputs/问题二计算结果/明细/*.npz
+/outputs/问题三计算结果/明细/*.npz
+/outputs/问题三计算结果/敏感性/*.npz
+/outputs/问题四计算结果/逐场/
+/outputs/问题四计算结果/诊断/逐场/
+/outputs/问题五计算结果/逐场/
